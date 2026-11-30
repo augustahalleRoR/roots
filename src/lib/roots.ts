@@ -51,6 +51,7 @@ type SanityRootDoc = {
   photographedBy?: string;
   writtenOn?: string;
   visitedOn?: string;
+  headline?: string;
   dek?: string;
 };
 
@@ -92,6 +93,7 @@ function mapSanityRoot(doc: SanityRootDoc): Root {
     photographedBy: doc.photographedBy ?? undefined,
     writtenOn: doc.writtenOn ?? undefined,
     visitedOn: doc.visitedOn ?? undefined,
+    headline: doc.headline ?? undefined,
     dek: doc.dek ?? undefined,
   };
 }

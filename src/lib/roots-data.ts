@@ -38,6 +38,7 @@ export type Root = {
   photographedBy?: string;
   writtenOn?: string; // ISO date
   visitedOn?: string; // ISO date
+  headline?: string; // optional title; without one the quote is the headline
   dek?: string; // one-line summary under the headline
 };
 

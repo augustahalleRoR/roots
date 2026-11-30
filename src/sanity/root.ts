@@ -76,6 +76,13 @@ export const root = defineType({
       type: "date",
     }),
     defineField({
+      name: "headline",
+      title: "Headline",
+      type: "string",
+      description:
+        "Optional title for the portrait, e.g. \"All Good Things Start with Ice Cream\". Without one, the quote is the headline.",
+    }),
+    defineField({
       name: "dek",
       title: "One-line summary under the headline",
       type: "string",

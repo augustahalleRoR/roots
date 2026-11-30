@@ -28,6 +28,7 @@ const rootProjection = `{
   photographedBy,
   writtenOn,
   visitedOn,
+  headline,
   dek
 }`;
 

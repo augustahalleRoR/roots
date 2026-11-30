@@ -8,11 +8,7 @@ import { CONTACT_EMAIL } from "@/lib/contact";
 import type { Root } from "@/lib/roots-data";
 import {
   ArrowRightIcon,
-  GraduationCapIcon,
   LeafIcon,
-  MapPinIcon,
-  PenIcon,
-  UsersIcon,
 } from "@/components/icons";
 import { ShareButton } from "@/components/share-button";
 import { MapSnapshot } from "@/components/map-snapshot";
@@ -27,17 +23,6 @@ export const revalidate = 60;
 // ways into the archive (themes, the map), the ask, where it started, and
 // the newsletter. Every section is driven by published content, so it
 // grows with the archive and never shows invented people or numbers.
-
-const ideas = [
-  { title: "Discover", body: "Meet the people shaping our food system.", Icon: UsersIcon },
-  { title: "Explore", body: "Find stories by place, idea, or experience.", Icon: MapPinIcon },
-  {
-    title: "Contribute",
-    body: "Nominate someone, share a story, or document your community.",
-    Icon: PenIcon,
-  },
-  { title: "Learn", body: "Use real stories to build understanding and connection.", Icon: GraduationCapIcon },
-];
 
 const primaryButton =
   "inline-flex items-center gap-2 bg-ink px-6 py-3.5 font-mono text-[11px] uppercase text-paper transition-colors hover:bg-moss";
@@ -234,22 +219,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 2. What Roots does, in four ideas */}
-      <section className="border-b border-line bg-paper-warm">
-        <ul className="mx-auto grid max-w-6xl gap-x-10 gap-y-8 px-6 py-12 sm:grid-cols-2 sm:px-10 lg:grid-cols-4">
-          {ideas.map(({ title, body, Icon }) => (
-            <li key={title} className="flex gap-4">
-              <Icon className="mt-1 h-6 w-6 shrink-0 text-moss" aria-hidden />
-              <div>
-                <p className="font-display text-2xl leading-tight text-ink">{title}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-ink-soft">{body}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {/* 3. Meet the People */}
+      {/* 2. Meet the People */}
       {people.length > 0 && (
         <section className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
           <div className="flex flex-wrap items-end justify-between gap-6">
@@ -289,7 +259,7 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 4. Explore by theme -- only themes that have stories behind them */}
+      {/* 3. Explore by theme -- only themes that have stories behind them */}
       {showThemes && (
         <section className="border-t border-line">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
@@ -340,7 +310,7 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 5. The map */}
+      {/* 4. The map */}
       <ArchiveStats roots={roots} />
       <section className="border-t border-line bg-sage">
         <div
@@ -375,7 +345,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 6. Contribute: three levels of involvement */}
+      {/* 5. Contribute: three levels of involvement */}
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:px-10 sm:py-28">
           <div className="max-w-2xl">
@@ -436,7 +406,7 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 7. Roots on the Road: where it began */}
+      {/* 6. Roots on the Road: where it began */}
       {journey && (
         <section className="border-t border-line bg-paper-warm">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 sm:px-10 sm:py-24 md:grid-cols-[1.2fr_1fr] md:gap-16">
@@ -472,7 +442,7 @@ export default async function Home() {
         </section>
       )}
 
-      {/* 8. Newsletter (the footer's own signup is hidden on this page) */}
+      {/* 7. Newsletter (the footer's own signup is hidden on this page) */}
       <section className="border-b border-paper/15 bg-moss-deep text-paper">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-6 py-16 sm:px-10 md:flex-row md:items-center md:justify-between">
           <div>

@@ -29,7 +29,7 @@ export async function generateMetadata({
     title: `${root.name} — Roots`,
     description,
     openGraph: {
-      title: `“${root.quote}” — ${root.name}`,
+      title: `${root.headline ?? `“${root.quote}”`} — ${root.name}`,
       description,
       ...(root.photoUrl ? { images: [{ url: root.photoUrl }] } : {}),
     },
@@ -50,8 +50,8 @@ function monthYear(iso?: string) {
   return d.toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 }
 
-// A single portrait, laid out like a magazine feature: the person's own
-// words as the headline, a credit line (as oral-history archives do), the
+// A single portrait, laid out like a magazine feature: a headline (or,
+// without one, the person's own words), a credit line (as oral-history archives do), the
 // story in a reading column, and more from the same collection at the end.
 export default async function RootPage({
   params,
@@ -90,8 +90,12 @@ export default async function RootPage({
           &larr; {root.collectionTitle ?? "All portraits"}
         </Link>
         <p className="section-label mt-10">{place}</p>
-        <h1 className="mx-auto mt-6 max-w-3xl font-display text-[2.6rem] italic leading-[1.08] text-ink sm:text-[3.75rem]">
-          &ldquo;{root.quote}&rdquo;
+        <h1
+          className={`mx-auto mt-6 max-w-3xl text-balance font-display text-[2.6rem] leading-[1.08] text-ink sm:text-[3.75rem] ${
+            root.headline ? "" : "italic"
+          }`}
+        >
+          {root.headline ?? <>&ldquo;{root.quote}&rdquo;</>}
         </h1>
         <p className="mt-8 font-display text-3xl text-ink">{root.name}</p>
         {root.connection.length > 0 && (
@@ -142,6 +146,13 @@ export default async function RootPage({
                 caption={root.audioCaption}
               />
             </div>
+          )}
+
+          {/* With a headline up top, the quote opens the story instead */}
+          {root.headline && root.quote && (
+            <blockquote className="mb-10 border-b border-line pb-10 font-display text-3xl italic leading-snug text-ink">
+              &ldquo;{root.quote}&rdquo;
+            </blockquote>
           )}
 
           {root.story && root.story.length > 0 ? (
