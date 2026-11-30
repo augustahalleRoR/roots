@@ -83,6 +83,9 @@ Pages currently built:
 - Set the env vars above in Vercel (Production + Preview).
 - After deploying, check `/robots.txt`, `/sitemap.xml`, and paste a page
   URL into a link-preview checker to confirm the share image shows up.
+- The dataset is public. Form submissions are saved under `private.` IDs so
+  only authenticated requests can read them; photos attached to a nomination
+  are still reachable as image assets.
 - Public forms have a hidden honeypot field plus length/photo-size limits;
   photos are downscaled in the browser to stay under Vercel's 4.5 MB
   request limit.

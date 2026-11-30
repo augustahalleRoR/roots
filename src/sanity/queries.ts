@@ -50,7 +50,7 @@ export const collectionBySlugQuery = `*[_type == "collection" && slug.current ==
 
 export const publishedRootsQuery = `*[_type == "root" && status == "published"] | order(name asc) ${rootProjection}`;
 
-export const rootBySlugQuery = `*[_type == "root" && slug.current == $slug][0] ${rootProjection}`;
+export const rootBySlugQuery = `*[_type == "root" && slug.current == $slug && status == "published"][0] ${rootProjection}`;
 
 export const allSlugsQuery = `*[_type == "root" && status == "published"].slug.current`;
 

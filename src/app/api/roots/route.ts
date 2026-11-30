@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getWriteClient } from "@/sanity/client";
+import { getWriteClient, privateId } from "@/sanity/client";
 import { notifyNewSubmission } from "@/lib/notify";
 import { field, isBot, MAX_PHOTOS, MAX_PHOTO_BYTES } from "@/lib/form-guard";
 
@@ -107,7 +107,8 @@ export async function POST(request: NextRequest) {
   for (const file of photoFiles) {
     const buffer = Buffer.from(await file.arrayBuffer());
     const asset = await client.assets.upload("image", buffer, {
-      filename: file.name,
+      // Asset records are publicly listable, so don't keep the sender's filename.
+      filename: "nomination-photo",
       contentType: file.type,
     });
     photos.push({
@@ -129,6 +130,7 @@ export async function POST(request: NextRequest) {
   }
 
   const doc = await client.create({
+    _id: privateId(),
     _type: "root",
     name,
     slug: { _type: "slug", current: slug },

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getWriteClient } from "@/sanity/client";
+import { getWriteClient, privateId } from "@/sanity/client";
 import { notifyNewSubmission } from "@/lib/notify";
 import { field, isBot } from "@/lib/form-guard";
 
@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
   }
   const email = field(form, "email", 200)?.toLowerCase();
 
-  if (!email || !/^[^s@]+@[^s@]+.[^s@]+$/.test(email)) {
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return NextResponse.json({ error: "Enter a valid email." }, { status: 400 });
   }
 
@@ -30,10 +30,11 @@ export async function POST(request: NextRequest) {
     { email }
   );
   if (existing) {
-    return NextResponse.json({ ok: true, id: existing });
+    return NextResponse.json({ ok: true });
   }
 
-  const doc = await client.create({
+  await client.create({
+    _id: privateId(),
     _type: "subscriber",
     email,
     subscribedAt: new Date().toISOString(),
@@ -46,5 +47,5 @@ export async function POST(request: NextRequest) {
     studioPath: "/studio/structure/subscriber",
   });
 
-  return NextResponse.json({ ok: true, id: doc._id });
+  return NextResponse.json({ ok: true });
 }

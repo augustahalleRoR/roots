@@ -191,7 +191,8 @@ export const root = defineType({
       name: "contact",
       title: "Contact (private)",
       type: "string",
-      description: "For follow-up only. Never rendered on the public site.",
+      description:
+        "For follow-up only. Only kept private on nominations sent through the site -- don't add contact details to a portrait you create here in the Studio.",
     }),
     defineField({
       name: "openToConnect",

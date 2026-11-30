@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getWriteClient } from "@/sanity/client";
+import { getWriteClient, privateId } from "@/sanity/client";
 import { notifyNewSubmission } from "@/lib/notify";
 import { field, isBot } from "@/lib/form-guard";
 
@@ -30,7 +30,7 @@ export async function POST(request: NextRequest) {
   }
 
   const rootId = await client.fetch<string | null>(
-    `*[_type == "root" && slug.current == $slug][0]._id`,
+    `*[_type == "root" && slug.current == $slug && status == "published"][0]._id`,
     { slug: rootSlug }
   );
 
@@ -39,6 +39,7 @@ export async function POST(request: NextRequest) {
   }
 
   const doc = await client.create({
+    _id: privateId(),
     _type: "connectRequest",
     root: { _type: "reference", _ref: rootId },
     name,
